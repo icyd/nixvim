@@ -30,6 +30,16 @@
             inputs.sharedserver.overlays.default
             inputs.neovim-nightly-overlay.overlays.default
             inputs.rustowl-flake.overlays.default
+            # FIX: disable checks for rustaceavim luajit pkgs, api mismatch
+            (_: prev: {
+              luajit = prev.luajit.override {
+                packageOverrides = _: luaPrev: {
+                  rustaceanvim = luaPrev.rustaceanvim.overrideAttrs (_: {
+                    doCheck = false;
+                  });
+                };
+              };
+            })
           ]
           ++ (
             lib.optional (inputs.pkgs-by-name-for-flake-parts ? flakeModule)
