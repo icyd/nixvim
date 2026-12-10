@@ -13,6 +13,7 @@
   config.perSystem = {
     system,
     config,
+    inputs',
     ...
   }:
     lib.optionalAttrs (inputs.pkgs-by-name-for-flake-parts ? flakeModule) {
@@ -26,8 +27,6 @@
         };
         overlays =
           [
-            inputs.mcp-companion.overlays.default
-            inputs.sharedserver.overlays.default
             inputs.neovim-nightly-overlay.overlays.default
             inputs.rustowl-flake.overlays.default
             # FIX: disable checks for rustaceavim luajit pkgs, api mismatch
@@ -47,6 +46,9 @@
               local = config.packages;
             })
           );
+      };
+      packages = lib.optionalAttrs (inputs ? nvim-mcp) {
+        inherit (inputs'.nvim-mcp.packages) nvim-mcp;
       };
     };
 }

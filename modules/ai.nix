@@ -2,12 +2,7 @@
   nixpkgs.allowedUnfreePackages = [
     "copilot-language-server"
   ];
-  flake.modules.nixvim.codecompanion = {
-    lib,
-    config,
-    pkgs,
-    ...
-  }: let
+  flake.modules.nixvim.codecompanion = {config, ...}: let
     cfg = config.plugins.codecompanion;
     inherit (config.utils.mkKey) mkKeyMapIf wKeyObjMapIf keymap2Lazy keymapUnlazy;
     keysCodecompanion = mkKeyMapIf config.plugins.codecompanion.enable [
@@ -54,6 +49,7 @@
   in {
     keymaps = keymapUnlazy keysCodecompanion;
     plugins = {
+      nvim-mcp.enable = true;
       codecompanion = {
         enable = true;
         lazyLoad.settings = {
@@ -73,7 +69,43 @@
           ];
           keys = keymap2Lazy keysCodecompanion;
         };
+        luaConfig.pre = ''
+          local function load_opencode_mcp()
+            local path = vim.fn.expand("~/.config/opencode/opencode.jsonc")
+            local ok, lines = pcall(vim.fn.readfile, path)
+            if not ok then return {} end
+
+            -- Strip // comments and trailing commas so vim.json.decode can parse JSONC
+            local raw = table.concat(lines, "\n")
+            raw = raw:gsub("(%s)//[^\n]*", "%1"):gsub(",(%s*[}%]])", "%1")
+
+            local decoded_ok, cfg = pcall(vim.json.decode, raw)
+            if not decoded_ok or not cfg.mcp then return {} end
+
+            -- Support both { "mcp": { "servers": { ... } } } and { "mcp": { "name": { ... } } }
+            local entries = cfg.mcp.servers or cfg.mcp
+            local cc_servers = {}
+
+            for name, srv in pairs(entries) do
+              if type(srv) == "table" and srv.type == "local" and not srv.disabled and srv.command then
+                cc_servers[name] = {
+                  cmd = srv.command,
+                  env = srv.environment,
+                }
+              end
+            end
+            _G.dd(cc_servers)
+            return cc_servers
+          end
+        '';
         settings = {
+          mcp = {
+            servers.__raw = ''load_opencode_mcp()'';
+            opts = {
+              default_servers = {};
+              acp_enabled = false;
+            };
+          };
           opts = {
             language = "English";
             system_prompt = "";
@@ -84,9 +116,6 @@
               opts = {
                 picker = "snacks";
               };
-            };
-            mcp_companion = lib.mkIf config.plugins.mcp-companion.enable {
-              callback = "mcp_companion.cc";
             };
             spinner.opts.style =
               if config.plugins.fidget.enable
@@ -112,44 +141,6 @@
         };
       };
       codecompanion-spinners.enable = true;
-      mcp-companion = {
-        enable = true;
-        lazyLoad.settings = {
-          cmd = [
-            "MCPStatus"
-            "MCPLog"
-            "MCPReload"
-            "MCPRestart"
-            "MCPRestartServer"
-            "MCPToggleServer"
-            "MCPSaveProjectConfig"
-          ];
-          before.__raw = ''
-            function()
-              require("lz.n").trigger_load("sharedserver-nvim")
-            end
-          '';
-        };
-        settings = {
-          combiner = {
-            command = "${lib.getExe pkgs.mcp-combiner-bin}";
-            host = "127.0.0.1";
-            port = 9741;
-            config.__raw = ''vim.fn.expand("~/.config/mcp-combiner/servers.json")'';
-          };
-          native_servers = {
-            neovim = {
-              enable = true;
-              auto_approve = ["tier:read" "tier:navigate" "edit_buffer"];
-            };
-          };
-        };
-      };
-      sharedserver = {
-        enable = true;
-        settings.sharedserver_cmd = "${lib.getExe pkgs.sharedserver}";
-        lazyLoad.settings.lazy = true;
-      };
     };
     utils.wKeyList = wKeyObjMapIf cfg.enable [
       ["<leader>ai" "" "AI"]
