@@ -1,36 +1,5 @@
 {
   description = "Icyd's nixvim configuration";
-  inputs = {
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-    import-tree.url = "github:vic/import-tree";
-    neovim-nightly-overlay = {
-      url = "github:nix-community/neovim-nightly-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixpkgs.url = "github:NixOs/nixpkgs/nixpkgs-unstable";
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-      };
-    };
-    nvim-mcp = {
-      url = "github:linw1995/nvim-mcp";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
-    rustowl-flake = {
-      url = "github:nix-community/rustowl-flake";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
-    systems.url = "github:nix-systems/default";
-  };
   nixConfig = {
     extra-substituters = [
       "https://icyd.cachix.org"
@@ -42,5 +11,8 @@
     ];
     allow-import-from-derivation = false;
   };
-  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
+  outputs = _flakeInputs: let
+    inputs = import ./.tack;
+  in
+    inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
 }

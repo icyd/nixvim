@@ -51,6 +51,7 @@
           ".envrc"
           "Makefile"
           "README.md"
+          ".tack"
         ];
       };
     };

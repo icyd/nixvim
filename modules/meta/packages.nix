@@ -13,7 +13,6 @@
   config.perSystem = {
     system,
     config,
-    inputs',
     ...
   }:
     lib.optionalAttrs (inputs.pkgs-by-name-for-flake-parts ? flakeModule) {
@@ -48,7 +47,7 @@
           );
       };
       packages = lib.optionalAttrs (inputs ? nvim-mcp) {
-        inherit (inputs'.nvim-mcp.packages) nvim-mcp;
+        inherit (inputs.nvim-mcp.packages.${system}) nvim-mcp;
       };
     };
 }

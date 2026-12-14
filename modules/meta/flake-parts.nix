@@ -13,7 +13,6 @@
     partitions = {
       dev = {
         module = ./_dev;
-        extraInputsFlake = ./_dev;
       };
     };
 

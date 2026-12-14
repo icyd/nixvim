@@ -1,0 +1,123 @@
+{
+  "$declared": {
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "git-hooks": "github:cachix/git-hooks.nix",
+    "import-tree": "github:vic/import-tree",
+    "neovim-nightly-overlay": "github:nix-community/neovim-nightly-overlay",
+    "nixpkgs": "github:NixOs/nixpkgs/nixpkgs-unstable",
+    "nixvim": "github:nix-community/nixvim",
+    "nvim-mcp": "github:linw1995/nvim-mcp",
+    "pkgs-by-name-for-flake-parts": "github:drupol/pkgs-by-name-for-flake-parts",
+    "root": "path:..",
+    "rustowl-flake": "github:nix-community/rustowl-flake",
+    "systems": "github:nix-systems/default",
+    "treefmt-nix": "github:numtide/treefmt-nix"
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
+    "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
+    "public": true
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "vic",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110,
+    "public": true
+  },
+  "neovim-nightly-overlay": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "neovim-nightly-overlay",
+    "rev": "684bbb62cafdb1262aa6a94fd0854ec03fbf946f",
+    "narHash": "sha256-3nwqUwJ8x1ZcAToj6zqdFJsN+bEmNKTS3/pPbiRbDbQ=",
+    "lastModified": 1797148215,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOs",
+    "repo": "nixpkgs",
+    "rev": "5845f98838c97f955775009bea141c8e442b692c",
+    "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
+    "lastModified": 1797024251,
+    "public": true
+  },
+  "nixvim": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nixvim",
+    "rev": "7a670a66c735f4d27b61975625582d535ae85644",
+    "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
+    "lastModified": 1796767873,
+    "public": true
+  },
+  "nvim-mcp": {
+    "type": "github",
+    "owner": "linw1995",
+    "repo": "nvim-mcp",
+    "rev": "0bec7dc6e1facee6dafc14b17b4a66ae12630f97",
+    "narHash": "sha256-D2ro0dF2ZF94HXfR15Dgic2PgvOEw9o5/KrJX8eh4Ok=",
+    "lastModified": 1796440732,
+    "public": true
+  },
+  "pkgs-by-name-for-flake-parts": {
+    "type": "github",
+    "owner": "drupol",
+    "repo": "pkgs-by-name-for-flake-parts",
+    "rev": "da796090e8b34326a4aaf0c173df514f135b3907",
+    "narHash": "sha256-PC+g00FlwHgA/MyejBAEtQLRnrZLiA/Eo7i0rEkZ7bE=",
+    "lastModified": 1789628227,
+    "public": true
+  },
+  "root": {
+    "type": "path",
+    "path": "/Users/aj.vazquez/Projects",
+    "lastModified": 1797175999,
+    "mtimeNanos": 1797175999704265246,
+    "treeSize": 35952008525,
+    "treeEntries": 447089
+  },
+  "rustowl-flake": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "rustowl-flake",
+    "rev": "50f393e89d934aa92ae60d5b97075d5ad8ed9b3b",
+    "narHash": "sha256-QJIt6xRlbBUJBbl1ay/Tp2iFGH9JnOKdhLH8WfmuxwM=",
+    "lastModified": 1797161570,
+    "public": true
+  },
+  "systems": {
+    "type": "github",
+    "owner": "nix-systems",
+    "repo": "default",
+    "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+    "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+    "lastModified": 1791244623,
+    "public": true
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579,
+    "public": true
+  }
+}

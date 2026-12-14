@@ -5,6 +5,7 @@
     keymaps = mkKeyMapIf cfg.enable [
       {
         action = "<cmd>LenslineToggleView<CR>";
+        # typos:ignore-next-line
         key = "<leader>ueL";
         options.desc = "Lensline engine toggle";
       }

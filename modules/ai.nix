@@ -94,7 +94,6 @@
                 }
               end
             end
-            _G.dd(cc_servers)
             return cc_servers
           end
         '';
